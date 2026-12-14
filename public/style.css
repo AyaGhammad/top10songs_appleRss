@@ -1,0 +1,150 @@
+
+/* Réinitialisation */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Style général */
+body {
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* En-tête */
+header {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #fa233b, #b00070);
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 17px;
+    color: #f5e5ed;
+}
+
+/* Contenu principal */
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    flex: 1;
+}
+
+main h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* Conteneur des chansons */
+.songs-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Carte d'une chanson */
+.song-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #222;
+    padding: 15px;
+    border-radius: 12px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.song-card:hover {
+    transform: translateY(-5px);
+    background: #303030;
+}
+
+/* Image de l'album */
+.song-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Informations de la chanson */
+.song-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.song-info p {
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Pied de page */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1c1c1c;
+    color: #999;
+    font-size: 13px;
+}
+
+/* Liste des chansons */
+#songs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Une ligne contenant le numéro et la carte */
+.song-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Numéro à gauche */
+.song-number {
+    font-size: 24px;
+    font-weight: bold;
+    min-width: 35px;
+    text-align: center;
+    color: #888;
+}
+
+/* Carte de la chanson */
+.song-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    padding: 15px;
+    border-radius: 12px;
+    background-color: #f5f5f5;
+}
+
+/* Pochette */
+.song-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Informations */
+.song-info h3 {
+    margin: 0 0 10px;
+}
+
+.song-info p {
+    margin: 5px 0;
+    color: #555;
+}

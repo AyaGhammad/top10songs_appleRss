@@ -1,0 +1,13 @@
+
+{
+  "name": "apple-top10",
+  "version": "1.0.0",
+  "description": "Application affichant le Top 10 Apple Music",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
