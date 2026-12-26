@@ -1,29 +1,42 @@
-
 const express = require("express");
+
+const AppleRSSProvider =
+    require("./src/providers/AppleRSSProvider");
+
+const DeezerProvider =
+    require("./src/providers/DeezerProvider");
+
+const StaticProvider =
+    require("./src/providers/StaticProvider");
+
+const ProviderService =
+    require("./src/Services/ProviderService");
+
+const MusicService =
+    require("./src/services/MusicService");
 
 const app = express();
 
-const apiURL = "https://rss.marketingtools.apple.com/api/v2/us/music/most-played/10/songs.json";
+const providers = {
+    apple: new AppleRSSProvider(),
+    deezer: new DeezerProvider(),
+    static: new StaticProvider()
+};
+
+const providerService = new ProviderService(providers);
+const musicService = new MusicService(providerService);
 
 app.use(express.static("public"));
 
 app.get("/api/songs", async (req, res) => {
     try {
-        const response = await fetch(apiURL);
+        const providerName = req.query.provider || "apple";
+        const songs = await musicService.getTop(providerName, 10);
 
-        if (!response.ok) {
-            throw new Error(`Apple RSS : HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        res.json(data.feed.results);
-
+        res.json(songs);
     } catch (error) {
-        console.error(error);
-
-        res.status(500).json({
-            message: "Impossible de récupérer les chansons"
+        res.status(400).json({
+            message: error.message
         });
     }
 });

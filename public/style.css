@@ -1,150 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap");
 
-/* Réinitialisation */
+:root {
+    color-scheme: dark;
+    --fond: #0b0918;
+    --surface: #17132e;
+    --encre: #f2efff;
+    --bleu: #8b5cff;
+    --jaune: #ffd23f;
+    --rose: #ff4d9d;
+    --bord: #2f2956;
+}
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
-/* Style général */
 body {
-    font-family: Arial, sans-serif;
-    background: #121212;
-    color: white;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    background: var(--fond);
+    color: var(--encre);
+    font-family: "Figtree", system-ui, sans-serif;
+    line-height: 1.5;
 }
 
-/* En-tête */
+h1, h2 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    line-height: 1.1;
+}
+
+/* En-tête avec un disque vinyle en décor */
 header {
-    text-align: center;
-    padding: 50px 20px;
-    background: linear-gradient(135deg, #fa233b, #b00070);
+    position: relative;
+    overflow: hidden;
+    padding: 4rem max(1.25rem, calc((100% - 760px) / 2)) 6rem;
+    background: var(--bleu);
+    color: #fff;
 }
 
 header h1 {
-    font-size: 36px;
-    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 800;
 }
 
 header p {
-    font-size: 17px;
-    color: #f5e5ed;
+    position: relative;
+    z-index: 1;
+    margin-top: 0.75rem;
+    max-width: 30ch;
+    font-size: 1.1rem;
 }
 
-/* Contenu principal */
+header::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -40px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle,
+            var(--bleu) 0 6px,
+            var(--jaune) 7px 52px,
+            transparent 53px),
+        repeating-radial-gradient(circle,
+            #17153b 0 4px,
+            #2b2860 5px 6px);
+}
+
 main {
-    width: 90%;
-    max-width: 1000px;
-    margin: 40px auto;
-    flex: 1;
+    width: min(760px, 100% - 2rem);
+    margin: 0 auto;
+    padding-bottom: 3rem;
 }
 
-main h2 {
-    font-size: 26px;
-    margin-bottom: 25px;
-}
-
-/* Conteneur des chansons */
-.songs-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-}
-
-/* Carte d'une chanson */
-.song-card {
+/* Choix du fournisseur */
+.provider-selection {
+    position: relative;
+    z-index: 2;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 15px;
-    background: #222;
-    padding: 15px;
-    border-radius: 12px;
-    transition: transform 0.3s, background 0.3s;
+    gap: 0.75rem;
+    margin-top: -2.5rem;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 2px solid var(--encre);
+    border-radius: 14px;
+    box-shadow: 6px 6px 0 var(--encre);
 }
 
-.song-card:hover {
-    transform: translateY(-5px);
-    background: #303030;
+label {
+    font-weight: 600;
 }
 
-/* Image de l'album */
-.song-card img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
+select, button {
+    font: inherit;
+    min-height: 44px;
     border-radius: 8px;
 }
 
-/* Informations de la chanson */
-.song-info h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
+select {
+    flex: 1;
+    min-width: 170px;
+    padding: 0 0.75rem;
+    border: 2px solid var(--bord);
+    background: var(--surface);
+    color: var(--encre);
 }
 
-.song-info p {
-    font-size: 14px;
-    color: #aaa;
+button {
+    padding: 0 1.25rem;
+    border: 2px solid var(--encre);
+    background: var(--jaune);
+    color: var(--encre);
+    font-weight: 600;
+    cursor: pointer;
 }
 
-/* Pied de page */
-footer {
-    text-align: center;
-    padding: 20px;
-    background: #1c1c1c;
-    color: #999;
-    font-size: 13px;
+button:hover {
+    background: #ffc400;
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+select:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--bleu);
+    outline-offset: 2px;
+}
+
+h2 {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.6rem;
 }
 
 /* Liste des chansons */
 #songs {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    gap: 0.6rem;
 }
 
-/* Une ligne contenant le numéro et la carte */
-.song-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+#songs ul,
+#songs ol {
+    display: grid;
+    gap: 0.6rem;
+    list-style-position: inside;
 }
 
-/* Numéro à gauche */
-.song-number {
-    font-size: 24px;
-    font-weight: bold;
-    min-width: 35px;
-    text-align: center;
-    color: #888;
+#songs > div,
+#songs > p,
+#songs li,
+#songs .song {
+    padding: 0.9rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-left: 6px solid var(--bleu);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
 }
 
-/* Carte de la chanson */
-.song-card {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex: 1;
-    padding: 15px;
-    border-radius: 12px;
-    background-color: #f5f5f5;
+#songs > div:hover,
+#songs li:hover,
+#songs .song:hover {
+    border-left-color: var(--jaune);
 }
 
-/* Pochette */
-.song-card img {
-    width: 100px;
-    height: 100px;
+#songs img {
+    width: 56px;
+    height: 56px;
+    margin-right: 0.75rem;
+    border-radius: 6px;
     object-fit: cover;
-    border-radius: 8px;
+    vertical-align: middle;
 }
 
-/* Informations */
-.song-info h3 {
-    margin: 0 0 10px;
+@media (max-width: 520px) {
+    header::after {
+        right: -150px;
+    }
+
+    .provider-selection > * {
+        width: 100%;
+        flex: auto;
+    }
 }
 
-.song-info p {
-    margin: 5px 0;
-    color: #555;
+/* Thème sombre et animations */
+header {
+    background: linear-gradient(120deg, #1d1060, #4a1a8a, #8a1f6b, #1d1060);
+    background-size: 300% 300%;
+    animation: fond 12s ease infinite;
+}
+
+header::after {
+    background:
+        radial-gradient(circle, #0b0918 0 6px, var(--jaune) 7px 34px, var(--rose) 35px 52px, transparent 53px),
+        conic-gradient(transparent 0 40deg, #ffffff26 60deg, transparent 80deg 220deg, #ffffff26 240deg, transparent 260deg),
+        repeating-radial-gradient(circle, #08060f 0 4px, #272145 5px 6px);
+    animation: tourne 6s linear infinite;
+}
+
+/* Barres d'égaliseur */
+header::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 46px;
+    background: repeating-linear-gradient(90deg, var(--rose) 0 6px, transparent 6px 14px);
+    opacity: 0.45;
+    transform-origin: bottom;
+    animation: egaliseur 0.9s ease-in-out infinite alternate;
+}
+
+.provider-selection {
+    border: 1px solid var(--bleu);
+    box-shadow: 0 0 28px #8b5cff66;
+}
+
+button {
+    border: 0;
+    color: #17132e;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px #ffd23f99;
+}
+
+select:focus-visible,
+button:focus-visible {
+    outline-color: var(--jaune);
+}
+
+#songs > div,
+#songs > p,
+#songs li,
+#songs .song {
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    animation: entree 0.45s ease backwards;
+}
+
+#songs > div:hover,
+#songs li:hover,
+#songs .song:hover {
+    transform: translateX(8px);
+    border-left-color: var(--rose);
+    box-shadow: 0 6px 24px #ff4d9d40;
+}
+
+#songs > :nth-child(2), #songs li:nth-child(2) { animation-delay: 0.06s; }
+#songs > :nth-child(3), #songs li:nth-child(3) { animation-delay: 0.12s; }
+#songs > :nth-child(4), #songs li:nth-child(4) { animation-delay: 0.18s; }
+#songs > :nth-child(5), #songs li:nth-child(5) { animation-delay: 0.24s; }
+#songs > :nth-child(n+6), #songs li:nth-child(n+6) { animation-delay: 0.3s; }
+
+@keyframes fond {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes tourne {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes egaliseur {
+    from { transform: scaleY(0.25); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes entree {
+    from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

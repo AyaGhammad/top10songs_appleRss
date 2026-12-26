@@ -1,46 +1,69 @@
 
 const container = document.getElementById("songs");
+const providerSelect = document.getElementById("provider");
+const loadButton = document.getElementById("loadSongs");
 
-fetch("/api/songs")
-    .then(response => {
+async function loadSongs() {
+
+    const provider = providerSelect.value;
+
+    container.innerHTML = "Chargement des chansons...";
+
+    try {
+
+        const response = await fetch(
+            `/api/songs?provider=${provider}`
+        );
+
         if (!response.ok) {
-            throw new Error("Erreur de récupération");
+            throw new Error("Erreur lors de la récupération");
         }
 
-        return response.json();
-    })
-    .then(songs => {
+        const songs = await response.json();
+
         container.innerHTML = "";
 
-        songs.forEach((song, index) => {
+        songs.forEach(song => {
+
             container.innerHTML += `
                 <div class="song-row">
 
                     <span class="song-number">
-                        ${index + 1}
+                        ${song.position}
                     </span>
 
                     <div class="song-card">
 
-                        <img src="${song.artworkUrl100}" alt="Album">
-
                         <div class="song-info">
-                            <h3>${song.name}</h3>
+                            <h3>${song.title}</h3>
 
-                            <p>Artiste : ${song.artistName}</p>
+                            <p>Artiste : ${song.artist}</p>
 
-                            <p>Album : ${song.collectionName}</p>
+                            <p>Album : ${song.album ?? "Inconnu"}</p>
                         </div>
 
                     </div>
 
                 </div>
             `;
+
         });
-    })
-    .catch(error => {
-        console.log(error);
+
+        if (songs.length === 0) {
+            container.innerHTML = "<p>Aucune chanson trouvée.</p>";
+        }
+
+    } catch (error) {
+
+        console.error(error);
 
         container.innerHTML =
             "<p>Impossible de charger les chansons.</p>";
-    });
+
+    }
+}
+
+loadButton.addEventListener("click", loadSongs);
+
+// Charger Apple par défaut au démarrage
+loadSongs();

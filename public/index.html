@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Apple Top 10 Songs</title>
+    <title>Top 10 Music</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,14 +14,30 @@
 <body>
 
     <header>
-        <h1>Apple Music Top 10</h1>
-        <p>Découvrez les 10 chansons les plus populaires</p>
+        <h1>Top 10 Music</h1>
+        <p>Découvrez les chansons les plus populaires</p>
     </header>
 
     <main>
 
+        <section class="provider-selection">
+
+            <label for="provider">Choisir un fournisseur :</label>
+
+            <select id="provider">
+                <option value="apple">Apple Music</option>
+                <option value="deezer">Deezer</option>
+                <option value="static">Static Provider</option>
+            </select>
+
+            <button id="loadSongs">Afficher les chansons</button>
+
+        </section>
+
+        <h2>Liste des chansons</h2>
+
         <div id="songs">
-            Chargement des chansons...
+            Sélectionnez un fournisseur...
         </div>
 
     </main>
