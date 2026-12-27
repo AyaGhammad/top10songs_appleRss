@@ -70,17 +70,29 @@ docker compose up --build -d
 
 Accéder à l'application :
 
-http://localhost:8080
-
-Arrêter les conteneurs :
-
-```bash
-docker compose down
+```text
+http://localhost:3000
 ```
 
-## Auteure
+## 7. Résultat attendu
 
-**GHAMMAD AYA**
+L'application permet de sélectionner Apple Music RSS, Deezer ou Static Provider et d'afficher les chansons correspondantes dans une interface commune.
 
-FSTM — ILISI2  
-Année universitaire 2026–2027
+Les données sont présentées avec la même structure, quel que soit le fournisseur utilisé.
+
+## 8. Évolutions possibles
+
+Cette première version constitue une base pour une architecture plus complète.
+
+Les évolutions envisagées dans la deuxième version comprennent :
+
+- L'ajout d'une couche métier avec `MusicService`.
+- L'ajout d'une API REST structurée autour de `MusicController`.
+- La séparation du frontend et du backend.
+- L'utilisation de Docker Compose pour orchestrer plusieurs conteneurs.
+- La communication entre les composants à travers un réseau Docker dédié.
+
+---
+
+**Version :** 1.0 – Multi-Provider Management  
+**Projet :** Top 10 Songs
