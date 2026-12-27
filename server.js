@@ -15,6 +15,8 @@ const ProviderService =
 const MusicService =
     require("./src/services/MusicService");
 
+const MusicController =
+    require("./src/controllers/MusicController");
 const app = express();
 
 const providers = {
@@ -25,20 +27,12 @@ const providers = {
 
 const providerService = new ProviderService(providers);
 const musicService = new MusicService(providerService);
+const musicController = new MusicController(musicService);
 
 app.use(express.static("public"));
 
 app.get("/api/songs", async (req, res) => {
-    try {
-        const providerName = req.query.provider || "apple";
-        const songs = await musicService.getTop(providerName, 10);
-
-        res.json(songs);
-    } catch (error) {
-        res.status(400).json({
-            message: error.message
-        });
-    }
+    musicController.getSongs(req, res)
 });
 
 app.listen(3000, () => {
