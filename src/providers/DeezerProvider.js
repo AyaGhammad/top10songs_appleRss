@@ -1,5 +1,5 @@
 
-const Song = require("../models/song");
+const Song = require("../models/Song");
 const IMusicProvider = require("../interfaces/IMusicProvider");
 const DeezerAdapter = require("../adapters/DeezerAdapter");
 

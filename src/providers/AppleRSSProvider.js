@@ -1,5 +1,5 @@
-const Song = require("../models/song");
-const AppleRSSAdapter = require("../adapters/AppleRssAdapter");
+const Song = require("../models/Song");
+const AppleRSSAdapter = require("../adapters/AppleRSSAdapter");
 const IMusicProvider = require("../interfaces/IMusicProvider");
 
 class AppleRSSProvider extends IMusicProvider  {

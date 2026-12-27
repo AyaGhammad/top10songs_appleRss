@@ -10,7 +10,7 @@ const StaticProvider =
     require("./src/providers/StaticProvider");
 
 const ProviderService =
-    require("./src/Services/ProviderService");
+    require("./src/services/ProviderService");
 
 const MusicService =
     require("./src/services/MusicService");

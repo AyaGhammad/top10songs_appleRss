@@ -1,5 +1,5 @@
 const IMusicProvider = require("../interfaces/IMusicProvider");
-const Song = require("../models/song");
+const Song = require("../models/Song");
 const staticSongs = require("../data/staticSongs");
 
 class StaticProvider extends IMusicProvider {

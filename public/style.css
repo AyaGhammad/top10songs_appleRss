@@ -286,3 +286,36 @@ button:focus-visible {
         transition: none !important;
     }
 }
+
+/* Affichage horizontal (capture pour le rapport) : 5 colonnes x 2 rangées */
+@media (min-width: 800px) {
+    header { padding-top: 1.5rem; padding-bottom: 3.5rem; }
+    header h1 { font-size: 2.5rem; }
+    main { width: calc(100% - 3rem); max-width: 1300px; padding-bottom: 1.5rem; }
+    h2 { margin: 1.5rem 0 0.75rem; }
+
+    #songs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    /* si la liste est dans un ul, ol ou div englobant */
+    #songs > ul,
+    #songs > ol,
+    #songs > div:only-child:has(> :nth-child(2)) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.6rem;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        transform: none;
+    }
+
+    #songs li,
+    #songs > div,
+    #songs .song { border-left-width: 1px; border-top: 6px solid var(--bleu); }
+
+    #songs li:hover,
+    #songs > div:hover,
+    #songs .song:hover { transform: translateY(-6px); border-top-color: var(--rose); }
+}
