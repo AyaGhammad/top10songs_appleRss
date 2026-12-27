@@ -29,7 +29,7 @@ const providerService = new ProviderService(providers);
 const musicService = new MusicService(providerService);
 const musicController = new MusicController(musicService);
 
-app.use(express.static("public"));
+
 
 app.get("/api/songs", async (req, res) => {
     musicController.getSongs(req, res)
